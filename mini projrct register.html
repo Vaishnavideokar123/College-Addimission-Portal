@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration - College Admission Portal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #d2fdff, #9fd5fc);
+            text-align: center;
+        }
+
+        .box {
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        p {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Registration Form</h2>
+
+    <!-- FORM START -->
+    <form action="mini project couses.html">
+
+        <!-- Name -->
+        <input type="text" placeholder="Full Name" required><br>
+
+        <!-- Email -->
+        <input type="email" placeholder="Email ID" required><br>
+
+        <!-- Password -->
+        <input type="password" placeholder="Password" required><br>
+
+        <!-- Gender -->
+        <p>Gender:</p>
+        <input type="radio" name="gender" required> Male
+        <input type="radio" name="gender"> Female<br><br>
+
+        <!-- Courses -->
+        <p>Select Course:</p>
+        <input type="checkbox"> M.Tech<br>
+        <input type="checkbox"> B.Tech<br>
+        <input type="checkbox"> MBA<br><br>
+
+        <!-- City -->
+        <p>Select City:</p>
+        <select required>
+            <option value="">--Select--</option>
+            <option>Nashik</option>
+            <option>Pune</option>
+            <option>Mumbai</option>
+        </select><br><br>
+
+        <!-- Next Button -->
+        <button type="submit">Next ➡</button>
+
+    </form>
+    <!-- FORM END -->
+
+    <!-- Back Button -->
+    <button onclick="location.href='index.html'">⬅ Back to Home</button>
+
+</div>
+
+</body>
+</html>

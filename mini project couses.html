@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses - College Admission Portal</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+
+        h1 {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+        }
+
+        .course {
+            background: white;
+            width: 320px;
+            margin: 15px auto;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 8px gray;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input, select {
+            width: 85%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+
+    <script>
+        function showForm(name, duration, fees, desc) {
+            document.getElementById("formBox").style.display = "block";
+
+            document.getElementById("cname").innerText = name;
+            document.getElementById("cduration").innerText = duration;
+            document.getElementById("cfees").innerText = fees;
+            document.getElementById("cdesc").innerText = desc;
+        }
+
+        function submitForm() {
+            alert("Application Submitted Successfully 🎉");
+        }
+    </script>
+</head>
+
+<body>
+
+<h1>Courses Offered 🎓</h1>
+
+<!-- COURSES -->
+
+<div class="course">
+    <h2>M.Tech</h2>
+    <p>2 Years | ₹50,000/year</p>
+    <button onclick="showForm('M.Tech','2 Years','₹50,000/year','Masters Degree')">
+        Apply
+    </button>
+</div>
+
+<div class="course">
+    <h2>B.Tech</h2>
+    <p>4 Years | ₹80,000/year</p>
+    <button onclick="showForm('B.Tech','4 Years','₹80,000/year','Engineering and technical education')">
+        Apply
+    </button>
+</div>
+
+<div class="course">
+    <h2>MBA</h2>
+    <p>2 Years | ₹70,000/year</p>
+    <button onclick="showForm('MBA','2 Years','₹70,000/year','Advanced business management course')">
+        Apply
+    </button>
+</div>
+
+<!-- APPLY FORM -->
+
+<div id="formBox" class="course hidden">
+    <h2>Admission Form</h2>
+
+    <p><b>Course:</b> <span id="cname"></span></p>
+    <p><b>Duration:</b> <span id="cduration"></span></p>
+    <p><b>Fees:</b> <span id="cfees"></span></p>
+    <p><b>Description:</b> <span id="cdesc"></span></p>
+
+    <hr>
+
+    <input type="text" placeholder="Full Name" required><br>
+    <input type="email" placeholder="Email ID" required><br>
+
+    <p>Gender:</p>
+    <input type="radio" name="g"> Male
+    <input type="radio" name="g"> Female<br><br>
+
+    <p>Select City:</p>
+    <select>
+        <option>Nashik</option>
+        <option>Pune</option>
+        <option>Mumbai</option>
+    </select><br>
+
+    <button onclick="submitForm()">Submit</button>
+</div>
+
+<!-- NAVIGATION -->
+
+<br>
+<button onclick="location.href='mini project index.html'">⬅ Back to Home</button>
+
+<!-- NEXT BUTTON → CONTACT PAGE -->
+<button onclick="location.href='mini project contact.html'">Next ➡</button>
+
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - College Portal</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #74ebd5, #ACB6E5);
+    text-align: center;
+}
+
+.box {
+    width: 320px;
+    margin: 100px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px gray;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+}
+
+button {
+    width: 90%;
+    padding: 10px;
+    margin: 8px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.section {
+    background: white;
+    width: 350px;
+    margin: 20px auto;
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+
+<script>
+function loginUser() {
+    var email = document.getElementById("email").value;
+    var pass = document.getElementById("pass").value;
+
+    if (email !== "" && pass === "1234") {
+        alert("Login Successful!");
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+    } else {
+        alert("Invalid Password (use 1234)");
+    }
+}
+
+function showSection(section) {
+    document.getElementById("courses").style.display = "none";
+    document.getElementById("apply").style.display = "none";
+    document.getElementById("contact").style.display = "none";
+
+    document.getElementById(section).style.display = "block";
+}
+
+function applyCourse(courseName) {
+    showSection('apply');
+    document.getElementById("selectedCourse").innerText = courseName;
+}
+
+function logout() {
+    location.reload();
+}
+</script>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+    <h2>Login</h2>
+
+    <input type="email" id="email" placeholder="Enter Email"><br>
+    <input type="password" id="pass" placeholder="Enter Password"><br>
+
+    <button onclick="loginUser()">Login</button>
+
+    <p><a href="mini projrct register.html">New User? Register</a></p>
+    <p><a href="mini project index.html">⬅ Back to Home</a></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="box hidden" id="dashboard">
+    <h2>Dashboard 🎓</h2>
+
+    <button onclick="showSection('courses')">Courses</button>
+    <button onclick="showSection('contact')">Contact</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<!-- COURSES -->
+<div id="courses" class="section hidden">
+    <h2>Courses Offered</h2>
+
+    <p>M.Tech - 2 Years</p>
+    <button onclick="applyCourse('M.Tech')">Apply</button>
+
+    <p>B.Tech - 4 Years</p>
+    <button onclick="applyCourse('B.Tech')">Apply</button>
+
+    <p>MBA - 2 Years</p>
+    <button onclick="applyCourse('MBA')">Apply</button>
+</div>
+
+<!-- APPLY -->
+<div id="apply" class="section hidden">
+    <h2>Admission Form</h2>
+
+    <p><b>Selected Course:</b> <span id="selectedCourse"></span></p>
+
+    <input type="text" placeholder="Full Name"><br>
+    <input type="email" placeholder="Email"><br>
+
+    <button onclick="alert('Application Submitted 🎉')">Submit</button>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section hidden">
+    <h2>Contact Us</h2>
+
+    <p>📍 Chandwad, Nashik</p>
+    <p>📞 +91 9876543210</p>
+    <p>📧 info@college.com</p>
+</div>
+
+</body>
+</html>
